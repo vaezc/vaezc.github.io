@@ -1,14 +1,14 @@
 ---
-const pageTitle = "48-Hour AI App Production Rescue | Fix Lovable, Bolt & Cursor Apps";
+const pageTitle = "AI App Production Rescue — Vae (Zhou Chang)";
 const pageDescription =
-	"Stalled at 80% with Lovable, Bolt.new, Cursor, or Replit? Senior full-stack engineer (9+ years) fixing Supabase RLS, Stripe webhooks, OAuth loops, and production deployments at a fixed price.";
+	"Fix broken Supabase RLS, Stripe webhooks, OAuth loops, and production deployments for Lovable, Bolt.new, Cursor, and Replit apps. Fixed price, 48-hour turnaround.";
 const contactEmail = "xiaochangvv@gmail.com";
 const mailtoHref =
-	"mailto:xiaochangvv@gmail.com?subject=AI%20App%20Rescue%20%E2%80%94%20Free%2015-Min%20Triage&body=Hi%20Vae%2C%0A%0A1.%20Tool%20used%20(Lovable%20%2F%20Bolt%20%2F%20Cursor%20%2F%20Replit)%3A%20%0A2.%20Stack%20(Next.js%20%2F%20Supabase%20%2F%20Stripe%20%2F%20Vercel%2C%20etc.)%3A%20%0A3.%20What%20is%20broken%20right%20now%3A%20%0A4.%20GitHub%20repo%20or%20error%20screenshot%20link%20(optional)%3A%20%0A";
+	"mailto:xiaochangvv@gmail.com?subject=Repo%20Triage%20%E2%80%94%20AI%20App%20Fix&body=Hi%20Vae%2C%0A%0ABuilt%20with%20(Lovable%20%2F%20Bolt%20%2F%20Cursor%20%2F%20Replit)%3A%20%0AStack%20(Next.js%20%2F%20Supabase%20%2F%20Stripe%20%2F%20Vercel%2C%20etc.)%3A%20%0AWhat%20is%20failing%3A%20%0ARepo%20or%20error%20screenshot%20link%20(optional)%3A%20%0A";
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,31 +24,29 @@ const mailtoHref =
 		<link rel="canonical" href="https://vaezc.github.io/rescue/" />
 		<style>
 			:root {
-				color-scheme: dark;
-				--bg: #090d16;
-				--surface: #111827;
-				--surface-2: #161f32;
-				--border: rgba(148, 163, 184, 0.16);
-				--border-strong: rgba(52, 211, 153, 0.4);
-				--text: #f1f5f9;
-				--muted: #94a3b8;
-				--accent: #34d399;
-				--accent-dim: rgba(52, 211, 153, 0.12);
-				--warn: #fbbf24;
+				color-scheme: light;
+				--bg: #fafaf7;
+				--paper: #ffffff;
+				--ink: #161614;
+				--muted: #57534e;
+				--faint: #78716c;
+				--line: #e4e2dc;
+				--line-strong: #cfccc4;
+				--link: #1d4ed8;
+				--code-bg: #f1efe9;
 			}
 			* {
 				box-sizing: border-box;
 			}
 			body {
 				margin: 0;
-				background:
-					radial-gradient(900px 500px at 50% -10%, rgba(52, 211, 153, 0.12), transparent 60%),
-					var(--bg);
-				color: var(--text);
+				background: var(--bg);
+				color: var(--ink);
 				font-family:
-					ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-					Helvetica, Arial, sans-serif;
-				line-height: 1.6;
+					-apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica,
+					Arial, sans-serif;
+				font-size: 16px;
+				line-height: 1.65;
 				-webkit-font-smoothing: antialiased;
 			}
 			code,
@@ -56,499 +54,442 @@ const mailtoHref =
 				font-family:
 					"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
 					monospace;
+				font-size: 0.87em;
+			}
+			p code,
+			li code,
+			td code {
+				background: var(--code-bg);
+				padding: 1px 5px;
+				border-radius: 4px;
+				color: #292524;
 			}
 			a {
-				color: inherit;
+				color: var(--link);
+				text-decoration: underline;
+				text-underline-offset: 3px;
+				text-decoration-thickness: 1px;
+			}
+			a:hover {
+				text-decoration-thickness: 2px;
+			}
+			.page {
+				max-width: 720px;
+				margin: 0 auto;
+				padding: 36px 22px 72px;
+			}
+			.topbar {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				align-items: baseline;
+				gap: 12px;
+				padding-bottom: 18px;
+				border-bottom: 1px solid var(--line);
+				font-size: 14px;
+			}
+			.topbar .name {
+				font-weight: 600;
+				color: var(--ink);
 				text-decoration: none;
 			}
-			.wrap {
-				max-width: 960px;
-				margin: 0 auto;
-				padding: 0 20px;
-			}
-			header {
-				border-bottom: 1px solid var(--border);
-				background: rgba(9, 13, 22, 0.78);
-				backdrop-filter: blur(10px);
-				position: sticky;
-				top: 0;
-				z-index: 20;
-			}
-			.nav {
+			.topbar nav {
 				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				height: 60px;
 				gap: 16px;
-			}
-			.brand {
-				font-weight: 700;
-				font-size: 15px;
-				letter-spacing: -0.01em;
-				display: flex;
-				align-items: center;
-				gap: 8px;
-			}
-			.dot {
-				width: 8px;
-				height: 8px;
-				border-radius: 999px;
-				background: var(--accent);
-				box-shadow: 0 0 12px var(--accent);
-			}
-			.nav-links {
-				display: flex;
-				align-items: center;
-				gap: 18px;
-				font-size: 14px;
 				color: var(--muted);
 			}
-			.nav-links a:hover {
-				color: var(--text);
+			.topbar nav a {
+				color: var(--muted);
+				text-decoration: none;
 			}
-			.hero {
-				padding: 68px 0 48px;
+			.topbar nav a:hover {
+				color: var(--ink);
+				text-decoration: underline;
 			}
-			.pill {
-				display: inline-flex;
-				align-items: center;
-				gap: 8px;
-				padding: 6px 12px;
-				border-radius: 999px;
-				background: var(--accent-dim);
-				border: 1px solid var(--border-strong);
-				color: #a7f3d0;
-				font-size: 13px;
-				font-weight: 500;
-				margin-bottom: 22px;
+			header.intro {
+				padding: 40px 0 28px;
 			}
 			h1 {
-				margin: 0 0 18px;
-				font-size: clamp(30px, 5vw, 48px);
-				line-height: 1.12;
-				letter-spacing: -0.03em;
-				max-width: 780px;
-			}
-			.hero p.lead {
-				margin: 0 0 28px;
-				font-size: clamp(16px, 2.2vw, 19px);
-				color: var(--muted);
-				max-width: 680px;
-			}
-			.cta-row {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 12px;
-				align-items: center;
-			}
-			.btn {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				gap: 8px;
-				padding: 12px 20px;
-				border-radius: 10px;
-				font-weight: 600;
-				font-size: 15px;
-				cursor: pointer;
-				border: 1px solid transparent;
-				transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-			}
-			.btn-primary {
-				background: var(--accent);
-				color: #052e16;
-			}
-			.btn-primary:hover {
-				background: #6ee7b7;
-				transform: translateY(-1px);
-			}
-			.btn-ghost {
-				background: var(--surface);
-				color: var(--text);
-				border-color: var(--border);
-			}
-			.btn-ghost:hover {
-				border-color: rgba(148, 163, 184, 0.45);
-				background: var(--surface-2);
-			}
-			.trust-bar {
-				margin-top: 28px;
-				display: flex;
-				flex-wrap: wrap;
-				gap: 10px 22px;
-				font-size: 13px;
-				color: var(--muted);
-			}
-			.trust-bar span::before {
-				content: "✓ ";
-				color: var(--accent);
+				margin: 0 0 16px;
+				font-size: clamp(28px, 4.4vw, 36px);
+				line-height: 1.18;
+				letter-spacing: -0.025em;
 				font-weight: 700;
 			}
-			section {
-				padding: 44px 0;
-				border-top: 1px solid var(--border);
+			.intro p {
+				margin: 0 0 14px;
+				color: #292524;
 			}
-			h2 {
-				margin: 0 0 8px;
-				font-size: 24px;
-				letter-spacing: -0.02em;
+			.intro p:last-of-type {
+				margin-bottom: 22px;
 			}
-			.sub {
-				margin: 0 0 24px;
-				color: var(--muted);
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 12px 16px;
 				font-size: 15px;
 			}
-			.grid-2 {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-				gap: 16px;
-			}
-			.grid-3 {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-				gap: 16px;
-			}
-			.card {
-				background: var(--surface);
-				border: 1px solid var(--border);
-				border-radius: 14px;
-				padding: 22px;
-			}
-			.card.featured {
-				border-color: var(--border-strong);
-				background: linear-gradient(180deg, rgba(52, 211, 153, 0.08), var(--surface) 45%);
-			}
-			.card h3 {
-				margin: 0 0 8px;
-				font-size: 17px;
-			}
-			.card p {
-				margin: 0;
-				font-size: 14px;
-				color: var(--muted);
-			}
-			.tag {
+			.btn-ink {
 				display: inline-block;
-				font-size: 11px;
-				text-transform: uppercase;
-				letter-spacing: 0.06em;
-				padding: 3px 8px;
+				background: var(--ink);
+				color: #fafaf7;
+				padding: 10px 16px;
 				border-radius: 6px;
-				background: rgba(148, 163, 184, 0.12);
-				color: #cbd5e1;
-				margin-bottom: 10px;
+				font-weight: 500;
+				text-decoration: none;
+				border: 1px solid var(--ink);
 			}
-			.tag.accent {
-				background: var(--accent-dim);
-				color: #a7f3d0;
+			.btn-ink:hover {
+				background: #292524;
+				text-decoration: none;
 			}
-			.price {
-				font-size: 32px;
-				font-weight: 800;
-				letter-spacing: -0.03em;
-				margin: 8px 0 4px;
+			.btn-outline {
+				display: inline-block;
+				background: var(--paper);
+				color: var(--ink);
+				padding: 9px 14px;
+				border-radius: 6px;
+				font-weight: 500;
+				font-size: 14px;
+				border: 1px solid var(--line-strong);
+				cursor: pointer;
+				font-family: inherit;
 			}
-			.price-note {
-				font-size: 13px;
-				color: var(--muted);
-				margin-bottom: 16px;
+			.btn-outline:hover {
+				border-color: var(--ink);
 			}
-			ul.list {
-				margin: 14px 0 0;
+			section {
+				padding: 28px 0;
+				border-top: 1px solid var(--line);
+			}
+			h2 {
+				margin: 0 0 14px;
+				font-size: 19px;
+				line-height: 1.3;
+				letter-spacing: -0.015em;
+				font-weight: 650;
+			}
+			p {
+				margin: 0 0 12px;
+			}
+			p:last-child {
+				margin-bottom: 0;
+			}
+			.issue-list {
+				margin: 0;
 				padding: 0;
 				list-style: none;
 				display: flex;
 				flex-direction: column;
-				gap: 8px;
-				font-size: 14px;
-				color: #cbd5e1;
-			}
-			ul.list li::before {
-				content: "→ ";
-				color: var(--accent);
-			}
-			.steps {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 				gap: 16px;
 			}
-			.step-num {
+			.issue-list li {
+				padding-left: 14px;
+				border-left: 2px solid var(--line-strong);
+			}
+			.issue-list strong {
+				display: block;
+				margin-bottom: 3px;
+				font-size: 15px;
+				color: var(--ink);
+			}
+			.issue-list span {
+				display: block;
+				font-size: 15px;
+				color: var(--muted);
+			}
+			table.pricing {
+				width: 100%;
+				border-collapse: collapse;
+				margin-top: 8px;
+				font-size: 15px;
+			}
+			table.pricing th,
+			table.pricing td {
+				text-align: left;
+				vertical-align: top;
+				padding: 14px 12px 14px 0;
+				border-bottom: 1px solid var(--line);
+			}
+			table.pricing th {
 				font-size: 12px;
-				color: var(--accent);
-				margin-bottom: 6px;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: var(--faint);
+				font-weight: 600;
+				padding-top: 4px;
+				padding-bottom: 10px;
 			}
-			.fit-grid {
-				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-				gap: 16px;
+			table.pricing tr:last-child td {
+				border-bottom: none;
 			}
-			.contact-box {
-				background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), var(--surface));
-				border: 1px solid var(--border-strong);
-				border-radius: 16px;
-				padding: 28px;
+			.col-tier {
+				width: 28%;
+				font-weight: 600;
+				color: var(--ink);
+			}
+			.col-price {
+				width: 18%;
+				white-space: nowrap;
+				font-weight: 600;
+			}
+			.col-scope {
+				color: var(--muted);
+			}
+			.small-note {
+				display: block;
+				font-size: 13px;
+				font-weight: 400;
+				color: var(--faint);
+				margin-top: 2px;
+			}
+			ol.steps {
+				margin: 0;
+				padding-left: 20px;
 				display: flex;
 				flex-direction: column;
-				gap: 14px;
+				gap: 10px;
+				color: #292524;
 			}
-			.email-bar {
+			ol.steps li::marker {
+				color: var(--faint);
+				font-weight: 600;
+			}
+			.meta-note {
+				margin-top: 14px;
+				padding: 14px 16px;
+				background: var(--paper);
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				font-size: 14px;
+				color: var(--muted);
+			}
+			.contact-row {
+				margin-top: 16px;
 				display: flex;
 				flex-wrap: wrap;
 				align-items: center;
 				gap: 10px;
-				margin-top: 4px;
 			}
-			.email-chip {
-				background: rgba(9, 13, 22, 0.7);
-				border: 1px solid var(--border);
-				padding: 10px 14px;
-				border-radius: 10px;
+			.email-text {
+				padding: 9px 12px;
+				background: var(--paper);
+				border: 1px solid var(--line);
+				border-radius: 6px;
 				font-size: 14px;
-				color: #e2e8f0;
+				color: var(--ink);
 			}
 			footer {
-				border-top: 1px solid var(--border);
-				padding: 28px 0 44px;
+				margin-top: 24px;
+				padding-top: 20px;
+				border-top: 1px solid var(--line);
 				font-size: 13px;
-				color: var(--muted);
+				color: var(--faint);
 				display: flex;
 				flex-wrap: wrap;
 				justify-content: space-between;
-				gap: 12px;
+				gap: 10px;
 			}
-			@media (max-width: 640px) {
-				.nav-links .hide-sm {
+			footer a {
+				color: var(--muted);
+			}
+			@media (max-width: 600px) {
+				table.pricing,
+				table.pricing thead,
+				table.pricing tbody,
+				table.pricing th,
+				table.pricing td,
+				table.pricing tr {
+					display: block;
+					width: 100%;
+				}
+				table.pricing thead {
 					display: none;
 				}
-				.hero {
-					padding: 44px 0 32px;
+				table.pricing tr {
+					padding: 12px 0;
+					border-bottom: 1px solid var(--line);
+				}
+				table.pricing td {
+					padding: 3px 0;
+					border-bottom: none;
 				}
 			}
 		</style>
 	</head>
 	<body data-pagefind-ignore>
-		<header>
-			<div class="wrap nav">
-				<a href="/rescue/" class="brand" data-no-swup>
-					<span class="dot"></span>
-					<span>Vae · AI App Rescue</span>
-				</a>
-				<nav class="nav-links">
-					<a href="#fixes" class="hide-sm" data-no-swup>What I Fix</a>
+		<div class="page">
+			<div class="topbar">
+				<a href="/rescue/" class="name" data-no-swup>Vae (Zhou Chang)</a>
+				<nav>
 					<a href="#pricing" data-no-swup>Pricing</a>
-					<a href="#process" class="hide-sm" data-no-swup>Process</a>
 					<a href="#contact" data-no-swup>Contact</a>
+					<a href="https://github.com/vaezc" target="_blank" rel="noopener noreferrer">GitHub</a>
+					<a href="/" data-no-swup>Blog</a>
 				</nav>
 			</div>
-		</header>
 
-		<main class="wrap">
-			<div class="hero">
-				<div class="pill">
-					<span class="dot"></span>
-					<span>Accepting 2 async rescue slots this week · 48h turnaround</span>
-				</div>
-				<h1>Your AI prototype works in preview.<br />Let's ship it safely in 48 hours.</h1>
-				<p class="lead">
-					Built an MVP with <strong>Lovable, Bolt.new, Cursor, v0, or Replit</strong> and hit the
-					80% wall? I am a senior full-stack engineer (9+ years) who fixes broken auth, locks down
-					Supabase RLS, repairs Stripe webhooks, and deploys cleanly to production — fixed price,
-					async-friendly, zero agency overhead.
-				</p>
-				<div class="cta-row">
-					<a href={mailtoHref} class="btn btn-primary" data-no-swup>
-						Request Free 15-Min Repo Check →
-					</a>
-					<a href="#pricing" class="btn btn-ghost" data-no-swup>See Fixed Packages</a>
-				</div>
-				<div class="trust-bar">
-					<span>9+ years production TypeScript / Next.js / Python / PostgreSQL</span>
-					<span>Escrow protected via Upwork Direct Contract</span>
-					<span>Clean Git PRs — you own 100% of the code</span>
-				</div>
-			</div>
-
-			<section id="fixes">
-				<h2>The 4 Production Blockers I Fix Most Often</h2>
-				<p class="sub">
-					AI builders are great at generating UI fast, but they consistently break at the same four
-					production boundaries.
-				</p>
-				<div class="grid-2">
-					<div class="card">
-						<span class="tag accent mono">01 · Security</span>
-						<h3>Supabase / Postgres RLS &amp; Exposed Keys</h3>
-						<p>
-							Audit every table for missing Row-Level Security, IDOR cross-user leaks, silent write
-							blocks, and accidentally exposed <code>service_role</code> or API keys in client
-							bundles.
-						</p>
-					</div>
-					<div class="card">
-						<span class="tag accent mono">02 · Billing</span>
-						<h3>Stripe Webhooks &amp; Out-of-Sync Subscriptions</h3>
-						<p>
-							Fix test-vs-live endpoint drift, broken raw-body signature checks, Supabase Edge
-							Function JWT <code>401</code> blocks, and idempotent database fulfillment so paid users
-							never get locked out.
-						</p>
-					</div>
-					<div class="card">
-						<span class="tag accent mono">03 · Auth</span>
-						<h3>OAuth &amp; Login Redirect Loops</h3>
-						<p>
-							Resolve preview-vs-production domain mismatches, Google/Magic Link callback failures,
-							<code>onAuthStateChange</code> deadlocks, and flaky cookie/session persistence.
-						</p>
-					</div>
-					<div class="card">
-						<span class="tag accent mono">04 · Ship</span>
-						<h3>Clean Git Export &amp; Production Deploy</h3>
-						<p>
-							Move your app cleanly out of browser sandboxes into GitHub, fix TypeScript and build
-							failures, configure production <code>.env</code> secrets, custom domains, and Vercel /
-							Render / Docker hosting.
-						</p>
-					</div>
-				</div>
-			</section>
-
-			<section id="pricing">
-				<h2>Transparent Fixed-Price Packages</h2>
-				<p class="sub">
-					No open-ended hourly meters. I inspect your repo first and confirm exact scope before you
-					pay a dollar.
-				</p>
-				<div class="grid-3">
-					<div class="card">
-						<span class="tag mono">24h Delivery</span>
-						<h3>Repo Triage &amp; Security Audit</h3>
-						<div class="price">$199</div>
-						<div class="price-note">100% credited if you book a rescue</div>
-						<p>Best when you want an honest senior review before launching to paying users.</p>
-						<ul class="list">
-							<li>Full RLS, Auth, Stripe &amp; secret-leak check</li>
-							<li>Exact root causes with file &amp; line pointers</li>
-							<li>Clear fix vs. rebuild recommendation</li>
-						</ul>
-					</div>
-
-					<div class="card featured">
-						<span class="tag accent mono">Most Popular · 48h</span>
-						<h3>48-Hour Production Rescue</h3>
-						<div class="price">$399</div>
-						<div class="price-note">Fixed price · Escrow via Upwork Direct Contract</div>
-						<p>
-							Get your stalled Lovable / Bolt / Cursor app fixed, secured, and deployed live cleanly.
-						</p>
-						<ul class="list">
-							<li>Fix 1–2 core blockers or full launch checklist</li>
-							<li>RLS hardening + Auth + Stripe webhook verification</li>
-							<li>Clean GitHub PRs + live production smoke test</li>
-							<li>Plain-English summary of what broke &amp; why</li>
-						</ul>
-					</div>
-
-					<div class="card">
-						<span class="tag mono">Custom Milestone</span>
-						<h3>Full MVP Hardening</h3>
-						<div class="price">$999+</div>
-						<div class="price-note">Scoped upfront · 5–10 days</div>
-						<p>
-							For multi-table apps, live customer migrations, or AI agent backends needing real
-							architecture.
-						</p>
-						<ul class="list">
-							<li>Schema cleanup &amp; zero-downtime migration</li>
-							<li>API refactoring, rate limiting &amp; error monitoring</li>
-							<li>Automated smoke/eval tests + CI/CD pipeline</li>
-						</ul>
-					</div>
-				</div>
-			</section>
-
-			<section id="process">
-				<h2>How It Works (Zero Risk)</h2>
-				<p class="sub">Async-first workflow designed for solo founders across US, EU, and APAC.</p>
-				<div class="steps">
-					<div class="card">
-						<div class="step-num mono">STEP 01</div>
-						<h3>Free 15-Min Triage</h3>
-						<p>
-							Send your error log, stack, or repo invite. Within 12 hours I confirm whether it fits a
-							fixed-price rescue — if it is a 5-minute fix, I will just tell you.
-						</p>
-					</div>
-					<div class="card">
-						<div class="step-num mono">STEP 02</div>
-						<h3>Escrow Protection</h3>
-						<p>
-							We open a fixed-price milestone via <strong>Upwork Direct Contract</strong> (card/ACH
-							supported). Funds stay in escrow until you verify the live fix.
-						</p>
-					</div>
-					<div class="card">
-						<div class="step-num mono">STEP 03</div>
-						<h3>Ship &amp; Handover</h3>
-						<p>
-							You receive clean pull requests, verified production deployment, and a concise written
-							checklist so future AI edits don't re-introduce the same bug.
-						</p>
-					</div>
-				</div>
-			</section>
-
-			<section>
-				<h2>Honest Fit Check</h2>
-				<p class="sub">Saving both of us time upfront.</p>
-				<div class="fit-grid">
-					<div class="card">
-						<span class="tag accent mono">Great Fit</span>
-						<h3>Where I Deliver Fast</h3>
-						<ul class="list">
-							<li>Lovable, Bolt.new, Cursor, v0, Replit web apps</li>
-							<li>Next.js, React, Vite, TypeScript, Node.js, FastAPI</li>
-							<li>Supabase, PostgreSQL, pgvector, Redis, Stripe</li>
-							<li>Vercel, Render, Docker, Nginx, AI Agent/RAG backends</li>
-						</ul>
-					</div>
-					<div class="card">
-						<span class="tag mono">Not a Fit</span>
-						<h3>What I Turn Down</h3>
-						<ul class="list">
-							<li>$30–$50 quick-patch bidding wars</li>
-							<li>Native Swift / Kotlin / Flutter mobile rewrites</li>
-							<li>Unscoped "build my whole startup from scratch" pitches</li>
-							<li>24/7 on-call pager duty for live infra</li>
-						</ul>
-					</div>
-				</div>
-			</section>
-
-			<section id="contact">
-				<div class="contact-box">
-					<h2 style="margin: 0">Stuck on a deployment, RLS, or Stripe bug right now?</h2>
-					<p style="margin: 0; color: var(--muted); max-width: 680px">
-						Email me your stack and what broke. No sales call required — I reply within 12 hours
-						with an honest read on whether a 48-hour fixed rescue makes sense.
+			<main>
+				<header class="intro">
+					<h1>Fix and ship your Lovable, Bolt, or Cursor app.</h1>
+					<p>
+						AI builders get you to a convincing preview fast, then stall right before launch:
+						Supabase tables left readable by anyone, Stripe webhooks returning <code>401</code> in
+						live mode, OAuth callbacks looping back to <code>localhost</code>, or builds breaking the
+						moment you export out of the sandbox.
 					</p>
-					<div class="email-bar">
-						<a href={mailtoHref} class="btn btn-primary" data-no-swup>Send Triage Email →</a>
-						<span class="email-chip mono" id="rescue-email">{contactEmail}</span>
-						<button type="button" class="btn btn-ghost" id="copy-email-btn">Copy Email</button>
+					<p>
+						I'm Zhou Chang (Vae), a full-stack engineer with 9 years of production experience in
+						TypeScript, Next.js, React, Python/FastAPI, and PostgreSQL. I inspect your actual repo,
+						fix the root causes, and hand back a clean, deployed app in 48 hours at a fixed price.
+					</p>
+					<div class="actions">
+						<a href={mailtoHref} class="btn-ink" data-no-swup>Email me your issue</a>
+						<a href="#pricing" data-no-swup>See pricing &amp; scope</a>
 					</div>
-				</div>
-			</section>
-		</main>
+				</header>
 
-		<footer class="wrap">
-			<span>Vae (Zhou Chang) · Senior Full-Stack &amp; AI Systems Engineer (UTC+8, async-friendly)</span>
-			<span>
-				<a href="https://github.com/vaezc" target="_blank" rel="noopener noreferrer">GitHub</a>
-				&nbsp;·&nbsp;
-				<a href="/" data-no-swup>Blog</a>
-			</span>
-		</footer>
+				<section>
+					<h2>What I fix most often</h2>
+					<ul class="issue-list">
+						<li>
+							<strong>Supabase / Postgres RLS and leaked keys</strong>
+							<span>
+								Tables left open via the public <code>anon</code> key, inserts silently failing
+								because of broken <code>WITH CHECK</code> policies, IDOR gaps, or
+								<code>service_role</code> keys bundled into frontend code.
+							</span>
+						</li>
+						<li>
+							<strong>Stripe webhooks out of sync in production</strong>
+							<span>
+								Checkout works in test mode, then fails silently live because of missing raw-body
+								verification (<code>await req.text()</code>), wrong live <code>whsec_</code> secrets,
+								or Supabase Edge Functions blocking Stripe with <code>401</code> due to default JWT
+								verification.
+							</span>
+						</li>
+						<li>
+							<strong>Auth and OAuth login loops</strong>
+							<span>
+								Preview domains left in Supabase or Google OAuth redirect URLs, broken production
+								cookies, or async queries inside <code>onAuthStateChange</code> causing sign-in
+								deadlocks.
+							</span>
+						</li>
+						<li>
+							<strong>Exporting out of sandbox builders and deploying cleanly</strong>
+							<span>
+								Moving the codebase to a real GitHub repo, clearing TypeScript/build errors,
+								configuring production environment variables, and deploying cleanly on Vercel,
+								Render, or Docker.
+							</span>
+						</li>
+					</ul>
+				</section>
+
+				<section id="pricing">
+					<h2>Pricing</h2>
+					<p style="color: var(--muted)">
+						Fixed scope agreed before work starts. No hourly billing surprises.
+					</p>
+					<table class="pricing">
+						<thead>
+							<tr>
+								<th>Option</th>
+								<th>Price</th>
+								<th>What you get</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td class="col-tier">
+									Repo audit
+									<span class="small-note">24 hours</span>
+								</td>
+								<td class="col-price mono">$199</td>
+								<td class="col-scope">
+									Manual review of your GitHub repo and database rules (RLS, auth, Stripe, secrets,
+									deploy config) with exact file/line findings and a fix plan. Credited in full if
+									you hire me for the rescue.
+								</td>
+							</tr>
+							<tr>
+								<td class="col-tier">
+									48-hour rescue
+									<span class="small-note">Most common</span>
+								</td>
+								<td class="col-price mono">$399</td>
+								<td class="col-scope">
+									Fix 1–2 blocking launch issues, or run a full launch-readiness pass across RLS,
+									auth, Stripe webhooks, and production deploy. Delivered as clean GitHub PRs plus
+									live verification and a short written summary.
+								</td>
+							</tr>
+							<tr>
+								<td class="col-tier">
+									Larger cleanup
+									<span class="small-note">5–10 days</span>
+								</td>
+								<td class="col-price mono">$999+</td>
+								<td class="col-scope">
+									For multi-table apps, live customer data migrations, API refactoring, rate
+									limiting, or AI agent / RAG backends. Scoped as a fixed milestone before starting.
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+
+				<section>
+					<h2>How it works</h2>
+					<ol class="steps">
+						<li>
+							<strong>Free 15-minute triage.</strong> Send your stack, error message, or repo access.
+							I reply within 12 hours to confirm whether it fits a fixed-price rescue. If it's a
+							5-minute config fix, I'll just reply with the answer.
+						</li>
+						<li>
+							<strong>Protected escrow via Upwork Direct Contract.</strong> You fund the milestone by
+							card or ACH through Upwork escrow, and only release it after verifying the fix live.
+						</li>
+						<li>
+							<strong>Async delivery, clean handover.</strong> I work asynchronously (UTC+8), open
+							readable pull requests, verify the deployed app end to end, and leave a plain-English
+							checklist so future AI edits don't break it again.
+						</li>
+					</ol>
+					<div class="meta-note">
+						<strong>Stack I work on:</strong> Next.js, React, Vite, TypeScript, Node.js, Python /
+						FastAPI, Supabase, PostgreSQL, Redis, Stripe, Vercel, Render, Docker.
+						<br />
+						<strong>What I don't take:</strong> $50 quick-patch bidding, native Swift/Kotlin mobile
+						apps, unscoped "build my whole startup" requests, or 24/7 on-call ops.
+					</div>
+				</section>
+
+				<section id="contact">
+					<h2>Get in touch</h2>
+					<p style="color: var(--muted)">
+						No sales call needed. Send a short email with what you built, what's failing, and an
+						error screenshot or repo link if you have one.
+					</p>
+					<div class="contact-row">
+						<a href={mailtoHref} class="btn-ink" data-no-swup>Send triage email</a>
+						<span class="email-text mono" id="rescue-email">{contactEmail}</span>
+						<button type="button" class="btn-outline" id="copy-email-btn">Copy</button>
+					</div>
+				</section>
+			</main>
+
+			<footer>
+				<span>Zhou Chang (Vae) · Full-Stack &amp; AI Systems Engineer · UTC+8</span>
+				<span>
+					<a href="https://github.com/vaezc" target="_blank" rel="noopener noreferrer">github.com/vaezc</a>
+				</span>
+			</footer>
+		</div>
 
 		<script is:inline>
 			(() => {
@@ -560,10 +501,10 @@ const mailtoHref =
 					try {
 						await navigator.clipboard.writeText(text);
 						const prev = btn.textContent;
-						btn.textContent = "Copied!";
+						btn.textContent = "Copied";
 						setTimeout(() => {
 							btn.textContent = prev;
-						}, 1800);
+						}, 1600);
 					} catch {
 						window.prompt("Copy email:", text);
 					}
