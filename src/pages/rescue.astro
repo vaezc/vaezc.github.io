@@ -23,7 +23,7 @@ const mailtoHref =
 		<meta name="twitter:description" content={pageDescription} />
 		<link rel="canonical" href="https://vaezc.github.io/rescue/" />
 		<style>
-			:root {
+			body.rescue-page {
 				color-scheme: light;
 				--bg: #fafaf7;
 				--paper: #ffffff;
@@ -34,11 +34,6 @@ const mailtoHref =
 				--line-strong: #cfccc4;
 				--link: #1d4ed8;
 				--code-bg: #f1efe9;
-			}
-			* {
-				box-sizing: border-box;
-			}
-			body {
 				margin: 0;
 				background: var(--bg);
 				color: var(--ink);
@@ -48,6 +43,9 @@ const mailtoHref =
 				font-size: 16px;
 				line-height: 1.65;
 				-webkit-font-smoothing: antialiased;
+			}
+			* {
+				box-sizing: border-box;
 			}
 			code,
 			.mono {
@@ -318,7 +316,7 @@ const mailtoHref =
 			}
 		</style>
 	</head>
-	<body data-pagefind-ignore>
+	<body class="rescue-page" data-pagefind-ignore>
 		<div class="page">
 			<div class="topbar">
 				<a href="/rescue/" class="name" data-no-swup>Vae (Zhou Chang)</a>
