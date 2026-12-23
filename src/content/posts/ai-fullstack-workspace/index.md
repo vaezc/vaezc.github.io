@@ -2,12 +2,15 @@
 title: AI Workspace（ai-fullstack）：面向生产级工程落地的 AI 全栈工作台
 published: 2026-12-23
 description: 一套基于 Next.js + FastAPI + PostgreSQL/pgvector + Redis 的生产级 AI 全栈工作台：内置 Hybrid RAG、ReAct + HITL 审批流（RBAC/SoD）、流式 Generative UI 编译器、标准 MCP Server、70 条自动化 Eval 套件与实测延迟/成本基准。
+image: workspace-chat.png
 tags: ["AI Engineering", "Full-Stack", "RAG", "Agent", "MCP", "Next.js", "FastAPI"]
 category: AI 工程
 ---
 
 > **项目定位**：面向真实企业服务与个人知识协作场景的 AI 全栈 Monorepo（`Next.js 15 + TypeScript` / `FastAPI + Python` / `PostgreSQL + pgvector` / `Redis` / 独立 `PaddleOCR` 文档解析服务）。  
 > 不做「只有聊天框截图」的套壳 Demo，重点解决生产环境下 **召回精度、写操作安全、流式交互、可观测性与自动化评测** 五类核心工程问题。
+
+![AI Workspace 对话驾驶舱：ReAct 工具轨迹、流式 Generative UI 试算器与 Live Workbench 引用抽屉](workspace-chat.png)
 
 ---
 
@@ -18,12 +21,16 @@ category: AI 工程
 - **双路混合检索 + RRF 融合**：在 `pgvector` HNSW（768 维）语义检索之外，叠加中英文混合 BM25 词法打分与 RRF（`k=60`）融合，并支持可插拔 Reranker；解决纯向量检索对精确业务标识（如 `ERR-VPN-403`、工单号）漏召回的痛点。
 - 回答内联页码引用，可一键定位原文档片段。
 
+![多模态 Hybrid RAG 知识库：支持 PDF/图片 OCR 解析、一键导入企业制度样板与原文溯源](workspace-knowledge.png)
+
 ### 2. ReAct 多步 Agent Runtime + HITL 行锁幂等 + RBAC/SoD
 - **读写权限硬隔离**：
   - 只读工具（`search_knowledge_base`、`list_my_tickets`、`list_my_memories`）在 `max_steps` 护栏内自动闭环，实时通过 SSE 推送 `event: tool_step` 轨迹；
   - 敏感写操作（写入长期记忆、保存知识库笔记、提交 IT/HR/行政服务工单）强制触发 `event: interrupt` 挂起并释放数据库连接，交由用户复核或编辑后确认执行。
 - **并发防重入与状态对账**：`POST /agent/runs/{id}/resume` 使用 PostgreSQL `SELECT ... FOR UPDATE` 行锁串行化并发请求，重复提交返回 `HTTP 409`，并同步回写历史中断消息终态，刷新不复现审批按钮。
 - **企业工单 RBAC 与职责分离（SoD）**：区分 `employee` / `approver` / `admin` 角色，后端硬拦截发起人自审（`HTTP 403`），完整记录审批流转时间线，支持服务端分页与状态筛选。
+
+![企业服务工单台账：RBAC 审批人视角、SoD 职责分离、流转记录与服务端分页筛选](workspace-tickets.png)
 
 ### 3. 流式 Generative UI 编译器（零 XSS 白名单原语）
 - 服务端实现增量流式编译器 `StreamingUiCompiler`：在 SSE 流式输出期间对未闭合 JSON 进行实时自动修复并推送 `event: ui_patch`，端侧渐进渲染交互组件（差旅试算器、办理清单、对比表、工单快捷动作卡）。
